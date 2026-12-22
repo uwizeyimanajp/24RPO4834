@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="container">
+    <%- include('../partials/header', { activePage }) %>
+
+    <% if (error) { %><div class="alert danger"><%= error %></div><% } %>
+
+    <section class="card form-card">
+      <div class="section-heading">
+        <div><p class="eyebrow">Update Record</p><h3>Edit Employee</h3></div>
+      </div>
+
+      <form class="employee-form" action="/employees/<%= encodeURIComponent(formEmployee.empcode) %>/update" method="POST">
+        <div class="form-grid">
+          <div class="field">
+            <label for="empcode">Employee Code</label>
+            <input id="empcode" type="text" value="<%= formEmployee.empcode %>" readonly>
+          </div>
+          <%- include('formFields', { formEmployee }) %>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" type="submit">Update Employee</button>
+          <a class="btn secondary" href="/employees/records">Cancel</a>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

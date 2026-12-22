@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <div class="college-mark">RP</div>
+      <div>
+        <p class="eyebrow">Human Resource Department</p>
+        <h1>RP MUSANZE COLLEGE</h1>
+        <h2>EMPLOYEE REGISTRATION</h2>
+      </div>
+    </header>
+
+    <% if (message) { %>
+      <div class="alert success"><%= message %></div>
+    <% } %>
+    <% if (error) { %>
+      <div class="alert danger"><%= error %></div>
+    <% } %>
+
+    <section class="card form-card">
+      <h3><%= editMode ? 'Edit Employee' : 'New Employee Registration' %></h3>
+
+      <form
+        class="employee-form"
+        action="<%= editMode ? '/employees/' + formEmployee.empcode + '/update' : '/employees' %>"
+        method="POST"
+      >
+        <div class="form-grid">
+          <% if (editMode) { %>
+            <div class="field">
+              <label for="empcode">Employee Code</label>
+              <input id="empcode" type="text" value="<%= formEmployee.empcode %>" readonly>
+            </div>
+          <% } %>
+
+          <div class="field">
+            <label for="f_name">First Name <span>*</span></label>
+            <input id="f_name" name="f_name" type="text" value="<%= formEmployee.f_name %>" required>
+          </div>
+
+          <div class="field">
+            <label for="l_name">Last Name <span>*</span></label>
+            <input id="l_name" name="l_name" type="text" value="<%= formEmployee.l_name %>" required>
+          </div>
+
+          <fieldset class="field gender-field">
+            <legend>Gender <span>*</span></legend>
+            <label class="radio-label">
+              <input type="radio" name="gender" value="male" <%= formEmployee.gender === 'male' ? 'checked' : '' %> required>
+              Male
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="gender" value="female" <%= formEmployee.gender === 'female' ? 'checked' : '' %>>
+              Female
+            </label>
+          </fieldset>
+
+          <div class="field">
+            <label for="dateofbirth">Date of Birth <span>*</span></label>
+            <input id="dateofbirth" name="dateofbirth" type="date" value="<%= formEmployee.dateofbirth || '' %>" required>
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span>*</span></label>
+            <input id="email" name="email" type="email" value="<%= formEmployee.email %>" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone <span>*</span></label>
+            <input id="phone" name="phone" type="tel" value="<%= formEmployee.phone %>" required>
+          </div>
+
+          <div class="field">
+            <label for="department">Department <span>*</span></label>
+            <select id="department" name="department" required>
+              <option value="">Select department</option>
+              <% ['ICT', 'EEE', 'Civil Engineering'].forEach(function(department) { %>
+                <option value="<%= department %>" <%= formEmployee.department === department ? 'selected' : '' %>><%= department %></option>
+              <% }); %>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="position">Position <span>*</span></label>
+            <input id="position" name="position" type="text" value="<%= formEmployee.position %>" required>
+          </div>
+
+          <div class="field">
+            <label for="salary">Salary <span>*</span></label>
+            <input id="salary" name="salary" type="number" min="0" step="0.01" value="<%= formEmployee.salary %>" required>
+          </div>
+
+          <div class="field">
+            <label for="datehired">Date Hired <span>*</span></label>
+            <input id="datehired" name="datehired" type="date" value="<%= formEmployee.datehired || '' %>" required>
+          </div>
+
+          <div class="field address-field">
+            <label for="address">Address <span>*</span></label>
+            <textarea id="address" name="address" rows="3" required><%= formEmployee.address %></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn primary" type="submit"><%= editMode ? 'Update Employee' : 'Save Employee' %></button>
+          <button class="btn secondary" type="reset">Clear</button>
+          <% if (editMode) { %>
+            <a class="btn secondary" href="/employees">Cancel</a>
+          <% } %>
+        </div>
+      </form>
+    </section>
+
+    <section class="card table-card">
+      <div class="table-toolbar">
+        <div>
+          <p class="eyebrow">Records</p>
+          <h3>Registered Employees</h3>
+        </div>
+
+        <form class="search-form" method="GET" action="/employees">
+          <label for="search">Auto Search</label>
+          <input id="search" name="search" type="search" value="<%= search %>" placeholder="Code, name, email or department">
+        </form>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Emp Code</th>
+              <th>Name</th>
+              <th>Gender</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Department</th>
+              <th>Position</th>
+              <th>Salary</th>
+              <th>Date Hired</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (employees.length === 0) { %>
+              <tr><td class="empty" colspan="10">No employees found.</td></tr>
+            <% } %>
+
+            <% employees.forEach(function(employee) { %>
+              <tr>
+                <td><strong><%= employee.empcode %></strong></td>
+                <td><%= employee.f_name %> <%= employee.l_name %></td>
+                <td><%= employee.gender %></td>
+                <td><%= employee.email %></td>
+                <td><%= employee.phone %></td>
+                <td><%= employee.department %></td>
+                <td><%= employee.position %></td>
+                <td><%= Number(employee.salary).toLocaleString() %></td>
+                <td><%= employee.datehired %></td>
+                <td class="actions">
+                  <a class="action edit" href="/employees/<%= encodeURIComponent(employee.empcode) %>/edit">Edit</a>
+                  <form method="POST" action="/employees/<%= encodeURIComponent(employee.empcode) %>/delete" onsubmit="return confirm('Delete this employee?')">
+                    <button class="action delete" type="submit">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+
+      <nav class="pagination" aria-label="Employee pagination">
+        <% for (let pageNumber = 1; pageNumber <= totalPages; pageNumber++) { %>
+          <a
+            class="page-link <%= pageNumber === currentPage ? 'active' : '' %>"
+            href="/employees?page=<%= pageNumber %>&search=<%= encodeURIComponent(search) %>"
+          ><%= pageNumber %></a>
+        <% } %>
+      </nav>
+    </section>
+  </main>
+
+  <script>
+    const searchInput = document.querySelector('#search');
+    let searchTimer;
+
+    searchInput.addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        searchInput.form.submit();
+      }, 500);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="container">
+    <%- include('../partials/header', { activePage }) %>
+
+    <section class="card dashboard-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Overview</p>
+          <h3>Employee Dashboard</h3>
+        </div>
+        <a class="btn primary" href="/employees/register">+ Register Employee</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

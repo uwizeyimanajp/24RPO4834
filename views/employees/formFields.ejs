@@ -1,0 +1,60 @@
+<div class="field">
+  <label for="f_name">First Name <span>*</span></label>
+  <input id="f_name" name="f_name" type="text" value="<%= formEmployee.f_name %>" required>
+</div>
+
+<div class="field">
+  <label for="l_name">Last Name <span>*</span></label>
+  <input id="l_name" name="l_name" type="text" value="<%= formEmployee.l_name %>" required>
+</div>
+
+<fieldset class="field gender-field">
+  <legend>Gender <span>*</span></legend>
+  <label class="radio-label"><input type="radio" name="gender" value="male" <%= formEmployee.gender === 'male' ? 'checked' : '' %> required> Male</label>
+  <label class="radio-label"><input type="radio" name="gender" value="female" <%= formEmployee.gender === 'female' ? 'checked' : '' %>> Female</label>
+</fieldset>
+
+<div class="field">
+  <label for="dateofbirth">Date of Birth <span>*</span></label>
+  <input id="dateofbirth" name="dateofbirth" type="date" value="<%= formEmployee.dateofbirth || '' %>" required>
+</div>
+
+<div class="field">
+  <label for="email">Email <span>*</span></label>
+  <input id="email" name="email" type="email" value="<%= formEmployee.email %>" required>
+</div>
+
+<div class="field">
+  <label for="phone">Phone <span>*</span></label>
+  <input id="phone" name="phone" type="tel" value="<%= formEmployee.phone %>" required>
+</div>
+
+<div class="field">
+  <label for="department">Department <span>*</span></label>
+  <select id="department" name="department" required>
+    <option value="">Select department</option>
+    <% ['ICT', 'EEE', 'Civil Engineering'].forEach(function(department) { %>
+      <option value="<%= department %>" <%= formEmployee.department === department ? 'selected' : '' %>><%= department %></option>
+    <% }); %>
+  </select>
+</div>
+
+<div class="field">
+  <label for="position">Position <span>*</span></label>
+  <input id="position" name="position" type="text" value="<%= formEmployee.position %>" required>
+</div>
+
+<div class="field">
+  <label for="salary">Salary <span>*</span></label>
+  <input id="salary" name="salary" type="number" min="0" step="0.01" value="<%= formEmployee.salary %>" required>
+</div>
+
+<div class="field">
+  <label for="datehired">Date Hired <span>*</span></label>
+  <input id="datehired" name="datehired" type="date" value="<%= formEmployee.datehired || '' %>" required>
+</div>
+
+<div class="field address-field">
+  <label for="address">Address <span>*</span></label>
+  <textarea id="address" name="address" rows="3" required><%= formEmployee.address %></textarea>
+</div>

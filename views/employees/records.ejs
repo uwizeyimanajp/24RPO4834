@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="container">
+    <%- include('../partials/header', { activePage }) %>
+
+    <% if (message) { %><div class="alert success"><%= message %></div><% } %>
+    <% if (error) { %><div class="alert danger"><%= error %></div><% } %>
+
+    <section class="card table-card">
+      <div class="table-toolbar">
+        <div><p class="eyebrow">Records</p><h3>Registered Employees</h3></div>
+        <form class="search-form" method="GET" action="/employees/records">
+          <label for="search">Auto Search</label>
+          <input id="search" name="search" type="search" value="<%= search %>" placeholder="Code, name, email or department">
+        </form>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Emp Code</th><th>Name</th><th>Gender</th><th>Email</th><th>Phone</th><th>Department</th><th>Position</th><th>Salary</th><th>Date Hired</th><th>Actions</th></tr></thead>
+          <tbody>
+            <% if (employees.length === 0) { %><tr><td class="empty" colspan="10">No employees found.</td></tr><% } %>
+            <% employees.forEach(function(employee) { %>
+              <tr>
+                <td><strong><%= employee.empcode %></strong></td>
+                <td><%= employee.f_name %> <%= employee.l_name %></td>
+                <td><%= employee.gender %></td>
+                <td><%= employee.email %></td>
+                <td><%= employee.phone %></td>
+                <td><%= employee.department %></td>
+                <td><%= employee.position %></td>
+                <td><%= Number(employee.salary).toLocaleString() %></td>
+                <td><%= employee.datehired %></td>
+                <td class="actions">
+                  <a class="action edit" href="/employees/<%= encodeURIComponent(employee.empcode) %>/edit">Edit</a>
+                  <form method="POST" action="/employees/<%= encodeURIComponent(employee.empcode) %>/delete" onsubmit="return confirm('Delete this employee?')">
+                    <button class="action delete" type="submit">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+
+      <nav class="pagination" aria-label="Employee pagination">
+        <% for (let pageNumber = 1; pageNumber <= totalPages; pageNumber++) { %>
+          <a class="page-link <%= pageNumber === currentPage ? 'active' : '' %>" href="/employees/records?page=<%= pageNumber %>&search=<%= encodeURIComponent(search) %>"><%= pageNumber %></a>
+        <% } %>
+      </nav>
+    </section>
+  </main>
+
+  <script>
+    const searchInput = document.querySelector('#search');
+    let searchTimer;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => searchInput.form.submit(), 500);
+    });
+  </script>
+</body>
+</html>
